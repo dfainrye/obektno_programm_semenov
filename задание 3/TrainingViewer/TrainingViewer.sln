@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrainingViewer", "TrainingViewer\TrainingViewer.csproj", "{4EEB1372-4D53-46BD-81C9-7942B35DA52A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4EEB1372-4D53-46BD-81C9-7942B35DA52A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4EEB1372-4D53-46BD-81C9-7942B35DA52A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4EEB1372-4D53-46BD-81C9-7942B35DA52A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4EEB1372-4D53-46BD-81C9-7942B35DA52A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4F80FE11-8566-4B97-95CE-01BA5C00B1EB}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,36 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\\u0443\u0447\u0435\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\\u043E\u0431\u044A\u0435\u043A\u0442\u043D\u043E\u043F\u0440\u043E\u0433\\obektno_programm_semenov\\\u043F\u0440\u0430\u043A 1\\SportWinFormsApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9A7DCAA4-D560-4E7D-AF4F-3DAA84C46BA7}|SportWinFormsApp\\SportWinFormsApp.csproj|d:\\\u0443\u0447\u0435\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\\u043E\u0431\u044A\u0435\u043A\u0442\u043D\u043E\u043F\u0440\u043E\u0433\\obektno_programm_semenov\\\u043F\u0440\u0430\u043A 1\\sportwinformsapp\\sportwinformsapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9A7DCAA4-D560-4E7D-AF4F-3DAA84C46BA7}|SportWinFormsApp\\SportWinFormsApp.csproj|solutionrelative:sportwinformsapp\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "DocumentMoniker": "D:\\\u0443\u0447\u0435\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\\u043E\u0431\u044A\u0435\u043A\u0442\u043D\u043E\u043F\u0440\u043E\u0433\\obektno_programm_semenov\\\u043F\u0440\u0430\u043A 1\\SportWinFormsApp\\SportWinFormsApp\\Form1.cs",
+              "RelativeDocumentMoniker": "SportWinFormsApp\\Form1.cs",
+              "ToolTip": "D:\\\u0443\u0447\u0435\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\\u043E\u0431\u044A\u0435\u043A\u0442\u043D\u043E\u043F\u0440\u043E\u0433\\obektno_programm_semenov\\\u043F\u0440\u0430\u043A 1\\SportWinFormsApp\\SportWinFormsApp\\Form1.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]*",
+              "RelativeToolTip": "SportWinFormsApp\\Form1.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T15:00:08.719Z",
+              "EditorCaption": " [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
