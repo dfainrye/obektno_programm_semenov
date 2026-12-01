@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SportWinFormsApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe331861a0993b9a08ef8d29e23ed141399aba64")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e15140af5385468b31e5cb450f04202a6c871ef9")]
 [assembly: System.Reflection.AssemblyProductAttribute("SportWinFormsApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SportWinFormsApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

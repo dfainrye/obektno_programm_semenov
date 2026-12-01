@@ -166,6 +166,13 @@ namespace SportWinFormsApp
                 .Select(window => window!)
                 .ToList() ?? [];
 
+            if (intervals.Any(window => string.Equals(window.Type, "Autolap", StringComparison.OrdinalIgnoreCase)))
+            {
+                intervals = intervals
+                    .Where(window => string.Equals(window.Type, "Autolap", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
             if (intervals.Count == 0)
             {
                 return [];
