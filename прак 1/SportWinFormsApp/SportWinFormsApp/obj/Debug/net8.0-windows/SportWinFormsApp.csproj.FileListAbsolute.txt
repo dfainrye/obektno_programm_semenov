@@ -1,0 +1,16 @@
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\bin\Debug\net8.0-windows\SportWinFormsApp.exe
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\bin\Debug\net8.0-windows\SportWinFormsApp.deps.json
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\bin\Debug\net8.0-windows\SportWinFormsApp.runtimeconfig.json
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\bin\Debug\net8.0-windows\SportWinFormsApp.dll
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\bin\Debug\net8.0-windows\SportWinFormsApp.pdb
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.Form1.resources
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.csproj.GenerateResource.cache
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.AssemblyInfoInputs.cache
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.AssemblyInfo.cs
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.csproj.CoreCompileInputs.cache
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.dll
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\refint\SportWinFormsApp.dll
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.pdb
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\SportWinFormsApp.genruntimeconfig.cache
+D:\учеба\2 курс\объектнопрог\прак 1\SportWinFormsApp\SportWinFormsApp\obj\Debug\net8.0-windows\ref\SportWinFormsApp.dll
