@@ -82,7 +82,7 @@
             // 
             // openFileDialog1
             // 
-            openFileDialog1.Filter = "Файлы JSON (*.json)|*.json|Все файлы (*.*)|*.*";
+            openFileDialog1.Filter = "Файлы JSON (*.json)|*.json";
             openFileDialog1.Title = "Выберите файл тренировки";
             // 
             // mainLayout
@@ -100,7 +100,7 @@
             mainLayout.Name = "mainLayout";
             mainLayout.Padding = new Padding(12);
             mainLayout.RowCount = 5;
-            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 142F));
+            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 174F));
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 82F));
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
@@ -117,7 +117,7 @@
             headerPanel.Margin = new Padding(0, 0, 0, 10);
             headerPanel.Name = "headerPanel";
             headerPanel.Padding = new Padding(18, 12, 18, 12);
-            headerPanel.Size = new Size(1056, 132);
+            headerPanel.Size = new Size(1056, 164);
             headerPanel.TabIndex = 0;
             // 
             // headerLayout
@@ -132,9 +132,9 @@
             headerLayout.Name = "headerLayout";
             headerLayout.RowCount = 3;
             headerLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+            headerLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 70F));
             headerLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            headerLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            headerLayout.Size = new Size(1020, 108);
+            headerLayout.Size = new Size(1020, 140);
             headerLayout.TabIndex = 0;
             // 
             // fileNameLabel
@@ -155,7 +155,7 @@
             summaryLabel.ForeColor = Color.FromArgb(75, 85, 99);
             summaryLabel.Location = new Point(3, 30);
             summaryLabel.Name = "summaryLabel";
-            summaryLabel.Size = new Size(1014, 39);
+            summaryLabel.Size = new Size(1014, 70);
             summaryLabel.TabIndex = 1;
             summaryLabel.Text = "Общая информация о тренировке появится здесь.";
             summaryLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -164,9 +164,9 @@
             // 
             analysisLabel.Dock = DockStyle.Fill;
             analysisLabel.ForeColor = Color.FromArgb(37, 99, 170);
-            analysisLabel.Location = new Point(3, 69);
+            analysisLabel.Location = new Point(3, 100);
             analysisLabel.Name = "analysisLabel";
-            analysisLabel.Size = new Size(1014, 39);
+            analysisLabel.Size = new Size(1014, 40);
             analysisLabel.TabIndex = 2;
             analysisLabel.Text = "Анализ кругов появится после загрузки файла.";
             analysisLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -183,7 +183,7 @@
             statsLayout.Controls.Add(shortestCard, 2, 0);
             statsLayout.Controls.Add(differenceCard, 3, 0);
             statsLayout.Dock = DockStyle.Fill;
-            statsLayout.Location = new Point(12, 154);
+            statsLayout.Location = new Point(12, 186);
             statsLayout.Margin = new Padding(0, 0, 0, 10);
             statsLayout.Name = "statsLayout";
             statsLayout.RowCount = 1;
@@ -230,7 +230,7 @@
             toolbarLayout.Controls.Add(searchLabel, 1, 0);
             toolbarLayout.Controls.Add(searchBox, 2, 0);
             toolbarLayout.Dock = DockStyle.Fill;
-            toolbarLayout.Location = new Point(12, 236);
+            toolbarLayout.Location = new Point(12, 268);
             toolbarLayout.Margin = new Padding(0, 0, 0, 10);
             toolbarLayout.Name = "toolbarLayout";
             toolbarLayout.Padding = new Padding(10, 4, 10, 4);
@@ -308,14 +308,14 @@
             lapsGrid.Dock = DockStyle.Fill;
             lapsGrid.EnableHeadersVisualStyles = false;
             lapsGrid.GridColor = Color.FromArgb(229, 233, 239);
-            lapsGrid.Location = new Point(12, 282);
+            lapsGrid.Location = new Point(12, 314);
             lapsGrid.Margin = new Padding(0, 0, 0, 10);
             lapsGrid.Name = "lapsGrid";
             lapsGrid.ReadOnly = true;
             lapsGrid.RowHeadersVisible = false;
             lapsGrid.RowTemplate.Height = 34;
             lapsGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            lapsGrid.Size = new Size(1056, 336);
+            lapsGrid.Size = new Size(1056, 304);
             lapsGrid.TabIndex = 3;
             // 
             // messageLabel

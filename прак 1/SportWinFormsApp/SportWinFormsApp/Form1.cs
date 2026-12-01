@@ -17,12 +17,12 @@ namespace SportWinFormsApp
         private void InitializeDataView()
         {
             openFileDialog1.Title = "Выберите файл тренировки";
-            openFileDialog1.Filter = "Файлы JSON (*.json)|*.json|Все файлы (*.*)|*.*";
-            loadButton.Click += открытьФайлToolStripMenuItem_Click;
+            openFileDialog1.Filter = "Файлы JSON (*.json)|*.json";
+            loadButton.Click += LoadWorkoutButton_Click;
             searchBox.TextChanged += (_, _) => ApplyLapFilter();
         }
 
-        private void открытьФайлToolStripMenuItem_Click(object? sender, EventArgs e)
+        private void LoadWorkoutButton_Click(object? sender, EventArgs e)
         {
             if (openFileDialog1.ShowDialog() != DialogResult.OK)
             {
@@ -62,7 +62,7 @@ namespace SportWinFormsApp
         {
             if (header is null)
             {
-                summaryLabel.Text = "Общая информация о тренировке отсутствует.";
+                summaryLabel.Text = "Общие сведения о тренировке отсутствуют.";
                 return;
             }
 
@@ -76,15 +76,28 @@ namespace SportWinFormsApp
             };
             var date = DateTimeOffset.TryParse(header.DateTime, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDate)
                 ? parsedDate.ToString("dd.MM.yyyy HH:mm", CultureInfo.CurrentCulture)
-                : header.DateTime ?? "не указана";
+                : header.DateTime ?? "Не указана";
             var duration = header.Duration.HasValue
                 ? TimeSpan.FromSeconds(header.Duration.Value).ToString("hh\\:mm\\:ss")
-                : "не указана";
+                : "Не указана";
             var distance = header.Distance.HasValue
                 ? $"{header.Distance.Value:N0} м ({header.Distance.Value / 1000:N2} км)"
-                : "не указана";
+                : "Не указана";
+            var additionalInfo = new List<string>();
+            if (header.Energy.HasValue)
+            {
+                additionalInfo.Add($"Энергия: {header.Energy.Value:N0}");
+            }
+            if (header.StepCount.HasValue)
+            {
+                additionalInfo.Add($"Шаги: {header.StepCount.Value:N0}");
+            }
 
-            summaryLabel.Text = $"Активность: {activityType}    Дата: {date}{Environment.NewLine}Продолжительность: {duration}    Дистанция: {distance}";
+            var extra = additionalInfo.Count > 0
+                ? $"{Environment.NewLine}{string.Join("    ", additionalInfo)}"
+                : string.Empty;
+            summaryLabel.Text = $"Активность: {activityType}    Дата: {date}{Environment.NewLine}" +
+                $"Продолжительность: {duration}    Дистанция: {distance}{extra}";
         }
 
         private void ShowLapAnalysis(List<WindowEntry>? windows)
@@ -111,14 +124,16 @@ namespace SportWinFormsApp
                 lapRows = [];
                 UpdateStatCards([]);
                 analysisLabel.Text = string.Empty;
-                messageLabel.Text = "В выбранной тренировке нет данных о дистанции по кругам.";
+                messageLabel.Text = "В тренировке нет кругов с доступной дистанцией.";
                 return;
             }
 
             var rows = intervals.Select((interval, index) => new LapDistanceRow
             {
                 IntervalNumber = index + 1,
-                Type = interval.Type == "Autolap" ? "Автокруг" : "Круг",
+                Type = string.Equals(interval.Type, "Autolap", StringComparison.OrdinalIgnoreCase)
+                    ? "Автокруг"
+                    : "Круг",
                 DistanceMeters = interval.Distance!.Value,
                 DifferenceMeters = index == 0
                     ? null
@@ -129,9 +144,10 @@ namespace SportWinFormsApp
             ApplyLapFilter();
             var longest = rows.Max(row => row.DistanceMeters);
             var shortest = rows.Min(row => row.DistanceMeters);
-            analysisLabel.Text = $"Интервалов: {rows.Count}    Наибольшая дистанция: {longest:N0} м    Наименьшая: {shortest:N0} м    Разница: {longest - shortest:N0} м";
+            analysisLabel.Text = $"Кругов: {rows.Count}    Самый длинный: {longest:N0} м    " +
+                $"Самый короткий: {shortest:N0} м    Размах: {longest - shortest:N0} м";
             UpdateStatCards(rows);
-            messageLabel.Text = "Отображены круги и автокруги; изменение рассчитано относительно предыдущего интервала.";
+            messageLabel.Text = "Для первого круга разница не рассчитывается: предыдущего круга нет.";
         }
 
         private void ApplyLapFilter()
@@ -139,12 +155,32 @@ namespace SportWinFormsApp
             var query = searchBox.Text.Trim();
             var filteredRows = string.IsNullOrEmpty(query)
                 ? lapRows
-                : lapRows.Where(row => row.IntervalNumber.ToString(CultureInfo.CurrentCulture).Contains(query, StringComparison.OrdinalIgnoreCase)
+                : lapRows.Where(row =>
+                    row.IntervalNumber.ToString(CultureInfo.CurrentCulture).Contains(query, StringComparison.OrdinalIgnoreCase)
                     || row.Type.Contains(query, StringComparison.OrdinalIgnoreCase)
-                    || row.DistanceMeters.ToString("N0", CultureInfo.CurrentCulture).Contains(query, StringComparison.OrdinalIgnoreCase))
+                    || row.DistanceMeters.ToString("N0", CultureInfo.CurrentCulture).Contains(query, StringComparison.OrdinalIgnoreCase)
+                    || row.DifferenceMeters?.ToString("N0", CultureInfo.CurrentCulture).Contains(query, StringComparison.OrdinalIgnoreCase) == true)
                     .ToList();
 
             lapsGrid.DataSource = filteredRows.ToList();
+            SetColumnHeader(nameof(LapDistanceRow.IntervalNumber), "№ круга");
+            SetColumnHeader(nameof(LapDistanceRow.Type), "Тип интервала");
+            SetColumnHeader(nameof(LapDistanceRow.DistanceMeters), "Дистанция, м", "N0");
+            SetColumnHeader(nameof(LapDistanceRow.DifferenceMeters), "Разница с предыдущим, м", "+#,##0.##;-#,##0.##;0");
+        }
+
+        private void SetColumnHeader(string propertyName, string title, string? format = null)
+        {
+            if (lapsGrid.Columns[propertyName] is not { } column)
+            {
+                return;
+            }
+
+            column.HeaderText = title;
+            if (format is not null)
+            {
+                column.DefaultCellStyle.Format = format;
+            }
         }
 
         private void UpdateStatCards(List<LapDistanceRow> rows)
@@ -173,6 +209,5 @@ namespace SportWinFormsApp
             public double DistanceMeters { get; set; }
             public double? DifferenceMeters { get; set; }
         }
-
     }
 }

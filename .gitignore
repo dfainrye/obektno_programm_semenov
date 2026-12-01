@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+**/*.user
+**/*.suo
+**/workouts.db
+**/workouts.db-shm
+**/workouts.db-wal
